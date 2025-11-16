@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Календар свят України 2025</title>
+  <style>
+    body { margin: 0; background: #0057B7; color: #FFD700; font-family: 'Arial'; text-align: center; padding: 20px; }
+    .container { max-width: 700px; margin: 0 auto; background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px; }
+    h1 { color: #FFD700; }
+    select, button { margin: 10px; padding: 12px; border-radius: 8px; }
+    button { background: #FFD700; color: #000; font-weight: bold; }
+    #result { margin: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px; }
+    .holiday { margin: 8px; padding: 10px; background: rgba(255,215,0,0.2); border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🇺🇦 СВЯТА УКРАЇНИ 2025</h1>
+    <select id="month">
+      <option value="0">Січень</option>
+      <option value="1">Лютий</option>
+      <option value="2">Березень</option>
+      <option value="3">Квітень</option>
+      <option value="4">Травень</option>
+      <option value="5">Червень</option>
+      <option value="6">Липень</option>
+      <option value="7">Серпень</option>
+      <option value="8">Вересень</option>
+      <option value="9">Жовтень</option>
+      <option value="10">Листопад</option>
+      <option value="11">Грудень</option>
+    </select>
+    <button onclick="showHolidays()">ПОКАЗАТИ</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const holidays2025 = {
+      0: ["1 — Новий Рік 🎉", "7 — Різдво (православне) 🎄", "27 — День Соборності"],
+      1: ["14 — Старий Новий Рік", "22 — День Соборності (перенесено)"],
+      3: ["20 — Великдень (православний) 🐣"],
+      4: ["1 — День праці", "8 — День пам’яті та примирення", "9 — День перемоги над нацизмом"],
+      5: ["28 — Трійця"],
+      6: ["28 — День Конституції"],
+      7: ["24 — День Незалежності 🇺🇦"],
+      8: ["14 — День захисників і захисниць"],
+      9: ["1 — День знань"],
+      11: ["25 — Різдво (католицьке)", "31 — Новий Рік"]
+    };
+
+    const folk = ["19 січня — Водохреща", "15 лютого — Стрітення", "7 квітня — Благовіщення", "22 травня — Миколи Весняного", "24 червня — Івана Купала"];
+
+    function showHolidays() {
+      const month = parseInt(document.getElementById('month').value);
+      const official = holidays2025[month] || [];
+      const result = document.getElementById('result');
+      
+      let html = `<strong>Офіційні свята (${new Date(2025, month, 1).toLocaleString('uk-UA', { month: 'long' })}):</strong><br>`;
+      if (official.length === 0) {
+        html += "<em>Немає офіційних свят</em><br><br>";
+      } else {
+        official.forEach(h => html += `<div class="holiday">🎯 ${h}</div>`);
+      }
+      
+      html += "<br><strong>Народні традиції:</strong><br>";
+      const folkThisMonth = folk.filter(f => new Date(`2025-${String(month+1).padStart(2,'0')}-${f.split(' ')[0]}`).getMonth() === month);
+      if (folkThisMonth.length === 0) {
+        html += "<em>Традиції в інші місяці</em>";
+      } else {
+        folkThisMonth.forEach(f => html += `<div class="holiday">🌾 ${f}</div>`);
+      }
+      
+      result.innerHTML = html;
+    }
+
+    // Автостарт
+    showHolidays();
+  </script>
+</body>
+</html>
